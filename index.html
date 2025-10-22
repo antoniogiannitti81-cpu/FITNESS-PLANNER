@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GENERATORE DI SCHEDE DI ALLENAMENTO OFFLINE</title>
+    <link rel="icon" type="image/png" href="favicon.ico">
+    
+    <script src="tailwind.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app" class="min-h-screen">
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="workout-form" class="bg-white p-6 md:p-8 rounded-xl shadow-2xl mb-12">
+            
+            <div class="flex justify-between items-center mb-6 border-b pb-2">
+                
+                <div class="mb-4 hidden-on-print" id="form-logo-container">
+                    <img src="logo_header.png" alt="Logo Aziendale">
+                </div>
+
+                <div class="flex flex-col items-end">
+                    <button onclick="resetForm()" id="reset-button"
+                            class="bg-red-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-red-600 transition duration-150 active:scale-[0.95] text-sm shadow-md mb-2">
+                        RESETTA SCHEDA
+                    </button>
+                   <div class="flex items-center justify-end text-sm text-gray-500 font-medium">
+    <span class="mr-1">PT</span>
+    <input type="text" id="pt-name" placeholder="NOME PT" class="border border-gray-300 rounded px-1 py-0 text-sm focus:outline-none focus:ring-1 focus:ring-indigo-500" style="width: 150px;">
+</div>
+                </div>
+            </div>
+            
+            <div id="message-box" class="mt-4 p-3 hidden rounded-lg text-sm font-medium"></div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                <div class="col-span-2 md:col-span-1">
+                    <label for="user-name" class="block text-sm font-medium text-gray-700 mb-2">Nome</label>
+                    <input type="text" id="user-name" placeholder="INSERISCI NOME"
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div class="col-span-2 md:col-span-1">
+                    <label for="user-surname" class="block text-sm font-medium text-gray-700 mb-2">Cognome</label>
+                    <input type="text" id="user-surname" placeholder="INSERISCI COGNOME"
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="user-age" class="block text-sm font-medium text-gray-700 mb-2">Età (OPZIONALE)</label>
+                    <input type="number" id="user-age" placeholder="ETÀ" min="15" max="99"
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="user-weight" class="block text-sm font-medium text-gray-700 mb-2">Peso (KG) (OPZIONALE)</label>
+                    <input type="number" id="user-weight" placeholder="PESO (KG)" min="30" max="999" step="0.1"
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div>
+                    <label for="workout-date" class="block text-sm font-medium text-gray-700 mb-2">Data Allenamento (INIZIO)</label>
+                    <input type="date" id="workout-date" required
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+                <div>
+                    <label for="expiry-date" class="block text-sm font-medium text-gray-700 mb-2">Data di Scadenza Scheda (OPZIONALE)</label>
+                    <input type="date" id="expiry-date"
+                           class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500">
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4">TIPO DI ALLENAMENTO (OPZIONALE)</h3>
+            <div class="mb-6">
+                <label for="workout-type" class="block text-sm font-medium text-gray-700 mb-2 sr-only">SELEZIONA TIPO DI ALLENAMENTO</label>
+                <select id="workout-type"
+                        class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 bg-white focus:border-indigo-500 focus:ring-indigo-500">
+                    <option value="" disabled selected>SELEZIONA UN TIPO...</option>
+                    <option value="Monofrequenza">MONOFREQUENZA</option>
+                    <option value="Multifrequenza">MULTIFREQUENZA</option>
+                    <option value="Total Body">TOTAL BODY</option>
+                    <option value="Upper/Lower">UPPER/LOWER</option>
+                    <option value="Push/Pull/Legs">PUSH / PULL / LEGS (PPL)</option>
+                    <option value="Forza (A)">FORZA (A)</option>
+                    <option value="Ipertrofia (B)">IPERTROFIA (B)</option>
+                    <option value="Cardio/Funzionale">CARDIO / FUNZIONALE</option>
+                    <option value="Altro">ALTRO</option>
+                </select>
+            </div>
+            
+            <div id="main-actions-bar" class="grid grid-cols-2 lg:grid-cols-6 gap-3 mb-6">
+                
+                <button onclick="toggleWarmup()" id="add-warmup-button"
+                        class="w-full bg-yellow-500 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-yellow-600 transition duration-150 active:scale-[0.99] shadow-md">
+                    + RISCALDAMENTO
+                </button>
+
+                <button id="toggle-day-selector" onclick="handleDaySelectorToggle()"
+                        class="w-full bg-lime-500 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-lime-600 transition duration-150 active:scale-[0.99] shadow-md">
+                    + PIANIFICAZIONE GIORNO
+                </button>
+                
+                <button onclick="toggleMainExercises()"
+                        class="w-full bg-green-500 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-green-600 transition duration-150 active:scale-[0.99] shadow-md" id="initial-add-button">
+                    + CREA SCHEDA
+                </button>
+
+                <button onclick="toggleCooldown()" id="add-cooldown-button"
+                        class="w-full bg-cyan-600 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-cyan-700 transition duration-150 active:scale-[0.99] shadow-md">
+                    + DEFATICAMENTO
+                </button>
+
+                <button onclick="handleNotesToggle()"
+                        class="w-full bg-purple-600 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-purple-700 transition duration-150 active:scale-[0.99] shadow-md" id="add-notes-button">
+                    + AGGIUNGI NOTE
+                </button>
+                
+                <button onclick="handleNutritionToggle()"
+                        class="w-full bg-orange-600 text-white font-semibold py-2 px-4 text-sm rounded-lg hover:bg-orange-700 transition duration-150 active:scale-[0.99] shadow-md" id="add-nutrition-button">
+                    + ALIMENTAZIONE
+                </button>
+            </div>
+            
+            <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4 hidden" id="day-selector-title">SCEGLI IL GIORNO</h3>
+
+            <div id="day-selection-options" class="grid grid-cols-4 gap-3 p-4 bg-gray-100 rounded-lg mb-6 hidden">
+                <button onclick="insertDayHeader('Giorno A')" 
+                        class="bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 font-semibold active:scale-[0.98] text-sm">GIORNO A</button>
+                <button onclick="insertDayHeader('Giorno B')" 
+                        class="bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 font-semibold active:scale-[0.98] text-sm">GIORNO B</button>
+                <button onclick="insertDayHeader('Giorno C')" 
+                        class="bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 font-semibold active:scale-[0.98] text-sm">GIORNO C</button>
+                <button onclick="insertDayHeader('Giorno D')" 
+                        class="bg-indigo-500 text-white py-2 rounded-lg hover:bg-indigo-600 font-semibold active:scale-[0.98] text-sm">GIORNO D</button>
+            </div>
+
+            <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4 hidden" id="warmup-title">RISCALDAMENTO</h3>
+
+            <div id="warmup-exercises-container" class="space-y-6 mb-6">
+                </div>
+            
+            <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4 hidden" id="main-exercises-title">CREA SCHEDA</h3>
+
+            <div id="exercises-container" class="space-y-6 mb-6 hidden">
+                </div>
+            
+            <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4 hidden" id="cooldown-title">DEFATICAMENTO</h3>
+
+            <div id="cooldown-exercises-container" class="space-y-6 mb-6">
+                </div>
+
+            <div id="notes-container-wrapper" class="hidden">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4" id="notes-title">NOTE AGGIUNTIVE</h3>
+                <div class="mb-6">
+                    <label for="workout-notes" class="block text-sm font-medium text-gray-700 mb-2 sr-only">NOTE</label>
+                    <textarea id="workout-notes" rows="3" placeholder="AGGIUNGI QUI NOTE SULL'ALLENAMENTO, SENSAZIONI, O OBIETTIVI PER LA PROSSIMA SESSIONE..."
+                                             class="mt-1 block w-full rounded-lg border border-gray-300 shadow-sm p-3 focus:border-indigo-500 focus:ring-indigo-500"></textarea>
+                </div>
+            </div>
+            
+            <div id="nutrition-container-wrapper" class="hidden">
+                <h3 class="text-xl font-semibold text-gray-700 mb-4 border-t pt-4" id="nutrition-title">INDICAZIONI ALIMENTARI</h3>
+                <div id="nutrition-table-container" class="mb-6">
+                    <table id="nutrition-input-table" class="min-w-full border border-gray-300 shadow-sm rounded-lg table-auto">
+                        <thead>
+                            <tr class="bg-indigo-600 text-white text-sm font-semibold">
+                                <th class="py-2 px-3 text-left border-r border-gray-300">GIORNO</th>
+                                <th class="py-2 px-3 text-center">COLAZIONE</th>
+                                <th class="py-2 px-3 text-center">SPUNTINO MATTINA</th>
+                                <th class="py-2 px-3 text-center">PRANZO</th>
+                                <th class="py-2 px-3 text-center">SPUNTINO POMERIGGIO</th>
+                                <th class="py-2 px-3 text-center">CENA</th>
+                            </tr>
+                        </thead>
+                        <tbody id="nutrition-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+
+            <button onclick="generateAndPrint()" id="print-button"
+                    class="w-full bg-indigo-600 text-white font-bold text-lg py-4 rounded-xl hover:bg-indigo-700 transition duration-200 shadow-lg active:scale-[0.98]">
+                STAMPA / SALVA PDF
+            </button>
+        </section>
+        
+        <div id="print-container" class="workout-card print-container hidden">
+            </div>
+
+    </main>
+    
+    <footer class="mt-12 bg-gray-800 p-4 text-center text-gray-400 text-sm">
+        <p>© 2025 FITNESS PLANNER BY ANTONIO GIANNITTI</p>
+    </footer>
+    </div>
+
+<script src="script.js"></script>
+</body>
+</html>

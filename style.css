@@ -1,0 +1,194 @@
+/* style.css */
+
+/* Ho rimosso l'import del font Inter per l'utilizzo offline completo.
+   Se vuoi mantenere l'aspetto del font anche offline, dovrai scaricare
+   i file del font e includerli localmente, aggiornando il percorso @font-face.
+
+   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+*/
+body {
+    font-family: sans-serif; /* Usiamo un font di sistema standard, o il font che desideri includere localmente */
+    background-color: #f4f7f9; /* bg-gray-50 */
+    /* REGOLA AGGIUNTA PER MAIUSCOLO GENERALE */
+    text-transform: uppercase;
+}
+/* Stili per le caselle di input nel form */
+.load-box {
+    width: 30px;
+    height: 30px;
+    text-align: center;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* LOGO ADATTIVO: REGOLA BASE PER L'IMMAGINE NEL FORM */
+#form-logo-container {
+    width: 100%;
+    height: auto;
+    max-width: 200px; /* Limite massimo sul form */
+}
+#form-logo-container img {
+    width: 100%;
+    height: auto;
+    object-fit: contain; /* Assicura che l'immagine si adatta senza essere ritagliata */
+}
+
+/* Stili per i pulsanti toggle attivi */
+.button-active-text {
+    /* Colore dei pulsanti nel form quando sono attivi (modalità "CHIUDI") */
+    color: white !important; /* Mantiene il testo bianco sul fondo grigio-500 */
+    font-weight: bold;
+}
+
+
+/* Stili per la stampa/PDF */
+@media print {
+    body {
+        background-color: white;
+        text-transform: uppercase;
+        /* MODIFICATO: Rimosso !important */
+        color: black;
+        font-weight: bold;
+    }
+
+    /* Nasconde tutti gli elementi di controllo quando si stampa */
+    #workout-form, #print-button, .delete-button, .add-set-button, .remove-set-button, .remove-button, #planning-buttons, #day-selection-options, #toggle-day-selector, .dynamic-add-button, .next-day-button, #reset-button, #add-cooldown-button, .action-bar, #general-add-exercise-button, #main-actions-bar, #add-notes-button, #add-nutrition-button, #add-warmup-button, #initial-add-button {
+        display: none !important;
+    }
+    main { padding: 0 !important; margin: 0 !important; }
+    .workout-card {
+        /* RIMOSSI BORDI E OMBRE PER LA STAMPA */
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0.5rem 0;
+        page-break-inside: avoid;
+        padding: 1.5rem;
+    }
+    .printable-only { display: block !important; }
+
+    /* CASSELLA INPUT STAMPA (RIDOTTA) */
+    .print-input {
+        border: 1px solid #000;
+        width: 1rem;
+        height: 1rem;
+        padding: 0;
+        text-align: center;
+        margin: 0 0.5px;
+        background-color: white !important;
+        color: black !important;
+    }
+    /* Contenitore per Carico Effettivo */
+    .print-load-container {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        flex-shrink: 0;
+    }
+
+    .hidden-on-print {
+        display: none !important;
+    }
+    /* MODIFICATO: Aggiunta regola per assicurare la visibilità */
+    .print-container, #print-container, #printable-workout {
+        display: block !important;
+        width: 100%;
+    }
+    .print-container table {
+        width: 100%;
+        table-layout: auto; /* Adattamento dinamico */
+        border-collapse: collapse;
+    }
+    .print-container table td, .print-container table th {
+        padding: 3px 2px;
+        font-size: 12px;
+        vertical-align: top;
+        border: 1px solid #ccc;
+        white-space: nowrap; /* Default nowrap per compressione */
+
+        /* MODIFICATO: Rimosso !important */
+        color: black;
+        font-weight: bold;
+    }
+
+    /* Colonna Esercizio: Permette il wrapping e prende lo spazio dinamico */
+    .print-container table th:nth-child(1),
+    .print-container table td:nth-child(1) {
+        white-space: normal; /* Override nowrap for exercise name */
+        width: auto; /* Larghezza dinamica */
+    }
+
+    /* Tutte le altre colonne (Nota, Serie, Rip, Rec, Carico) sono compresse */
+    .print-container table th:not(:first-child),
+    .print-container table td:not(:first-child) {
+        width: 1px; /* Compressione al minimo necessario */
+    }
+
+    /* Larghezza per Riscaldamento/Defaticamento (colspan dinamico) */
+    .print-container table td[colspan] {
+         width: auto;
+         white-space: normal;
+    }
+
+    .day-header-print {
+        font-size: 1.2rem;
+        /* NUOVO SFONDO NEUTRO PER IL GIORNO */
+        background-color: #f0f0f0;
+        padding: 5px;
+        margin-top: 10px;
+        border-radius: 4px;
+        text-align: center;
+        page-break-before: avoid;
+
+        /* MODIFICATO: Rimosso !important */
+        color: black;
+        font-weight: bold;
+    }
+
+    /* NUOVA REGOLA FORZATA PER INTESTAZIONI TABELLE ESERCIZI/NUTRIZIONE */
+    #printable-workout th {
+        /* MODIFICATO: Rimosso !important */
+        color: #dc2626; /* Rosso forte */
+        font-weight: bold;
+        background-color: transparent;
+    }
+
+    /* Neutralizza i colori usati nel modulo Riscaldamento/Defaticamento */
+    .text-orange-600, .text-cyan-600, .text-indigo-600, .text-indigo-700, .text-red-500, .text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800 {
+        color: black !important; /* Manteniamo important qui per sovrascrivere Tailwind */
+    }
+    /* Mantiene i bordi grigi se ci sono ancora */
+    .border-b {
+        border-color: #ccc !important;
+    }
+
+    /* ------------------------------------------------ */
+    /* NUOVA REGOLA: TITOLI SEZIONI IN ROSSO NELLA STAMPA */
+    /* ------------------------------------------------ */
+    .workout-card #printable-workout h3, /* Titolo Scheda di Allenamento */
+    .workout-card #printable-workout h4.day-header-print { /* Intestazioni Giorno */
+        color: #dc2626 !important; /* Rosso */
+    }
+
+    /* NUOVA REGOLA: Rimuove la linea orizzontale tra le serie dello stesso esercizio */
+    /* Usa 'hidden' per avere la precedenza in modalità 'border-collapse' */
+    .print-container table .additional-set-row td {
+        border-top-style: hidden !important;
+    }
+
+    /* Stile per la tabella nutrizionale stampata */
+    #printable-nutrition-table {
+        width: 100%;
+        table-layout: auto; /* CORREZIONE: Adattamento al contenuto */
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    #printable-nutrition-table th, #printable-nutrition-table td {
+        border: 1px solid #ccc;
+        padding: 5px;
+        font-size: 10px;
+        vertical-align: top;
+        white-space: normal;
+        word-wrap: break-word;
+    }
+}
