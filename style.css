@@ -130,20 +130,19 @@ body {
          white-space: normal;
     }
 
+    /* ***** MODIFICA PRINCIPALE QUI ***** */
     .day-header-print {
         font-size: 1.2rem;
-        /* NUOVO SFONDO NEUTRO PER IL GIORNO */
-        background-color: #f0f0f0;
+        background-color: #f0f0f0 !important; /* Forza sfondo grigio chiaro */
         padding: 5px;
         margin-top: 10px;
         border-radius: 4px;
         text-align: center;
         page-break-before: avoid;
-
-        /* MODIFICATO: Rimosso !important */
-        color: black;
-        font-weight: bold;
+        color: #dc2626 !important; /* Forza testo rosso */
+        font-weight: bold; /* Mantiene il grassetto */
     }
+    /* ***** FINE MODIFICA PRINCIPALE ***** */
 
     /* NUOVA REGOLA FORZATA PER INTESTAZIONI TABELLE ESERCIZI/NUTRIZIONE */
     #printable-workout th {
@@ -164,11 +163,18 @@ body {
 
     /* ------------------------------------------------ */
     /* NUOVA REGOLA: TITOLI SEZIONI IN ROSSO NELLA STAMPA */
+    /* (Mantenuta per il titolo principale H3)          */
     /* ------------------------------------------------ */
-    .workout-card #printable-workout h3, /* Titolo Scheda di Allenamento */
-    .workout-card #printable-workout h4.day-header-print { /* Intestazioni Giorno */
+    .workout-card #printable-workout h3 { /* Solo Titolo Scheda di Allenamento */
         color: #dc2626 !important; /* Rosso */
     }
+
+    /* Rimuovi la regola separata per h4.day-header-print color, ora è integrata sopra */
+    /*
+    .workout-card #printable-workout h4.day-header-print {
+        color: #dc2626 !important;
+    }
+    */
 
     /* NUOVA REGOLA: Rimuove la linea orizzontale tra le serie dello stesso esercizio */
     /* Usa 'hidden' per avere la precedenza in modalità 'border-collapse' */
